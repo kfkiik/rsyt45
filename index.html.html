@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #3f4a91;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .full-page-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .corner-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .content-area {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .main-title-container {
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+
+        .brand-name {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .page-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            display: block;
+        }
+
+        .info-list {
+            text-align: right;
+            margin-bottom: 100px;
+            max-height: 80vh;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .info-list::-webkit-scrollbar { display: none; }
+
+        .section-title {
+            color: white;
+            font-weight: bold;
+            font-size: 1.6rem;
+            margin-top: 25px;
+            display: block;
+        }
+
+        .sub-title {
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-top: 15px;
+            display: block;
+        }
+
+        ul {
+            list-style-type: "• ";
+            padding-right: 20px;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            color: white;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            color: #3f4a91;
+            padding: 10px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            font-size: 1rem;
+            z-index: 1000;
+        }
+
+        .page-image {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 15px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .sub-page { display: none; }
+        .active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 700px;
+            margin: 20px auto;
+        }
+
+        .custom-btn {
+            background-color: white;
+            color: #3f4a91;
+            border: none;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .access-float {
+            position: fixed;
+            bottom: 80px; 
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: #00ffdd;
+            color: #1f2937;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1001;
+            font-size: 22px;
+        }
+
+        .access-menu {
+            position: fixed;
+            bottom: 140px;
+            left: 20px;
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1001;
+            width: 180px;
+        }
+
+        .access-menu button {
+            padding: 8px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div class="access-float" onclick="toggleAccessMenu()">♿</div>
+    
+    <div id="accessMenu" class="access-menu">
+        <button onclick="changeFontSize(2)">تكبير الخط</button>
+        <button onclick="changeFontSize(-2)">تصغير الخط</button>
+        <button onclick="toggleInvert()">عكس الألوان</button>
+        <button onclick="resetAccess()">إعادة ضبط</button>
+    </div>
+
+    <div class="full-page-container">
+        
+        <div id="home" class="content-area sub-page active">
+            <div class="main-title-container">
+                <span class="brand-name">Loving Homes</span>
+                <span class="page-title">الصفحة الرئيسية</span>
+            </div>
+            <p style="font-size: 1.4rem;">اهلا بك في موقنا اختيارك لموقعنا هو الافضل لاننا الافضل بالمجال وعنا تنوع كبير بالخدمات</p>
+            <div class="button-grid">
+                <button class="custom-btn" onclick="goTo('facilities')">المرافق المقدمة</button>
+                <button class="custom-btn" onclick="goTo('packages')">الحزم المقدمة</button>
+                <button class="custom-btn" onclick="goTo('contact')">اتصل للاستفسار</button>
+                <button class="custom-btn" onclick="goTo('about')">من نحن</button>
+            </div>
+        </div>
+
+        <div id="facilities" class="content-area sub-page">
+            <div class="corner-logo">Loving Homes</div>
+            <span class="section-title">المرافق المقدمة</span>
+            <div class="info-list">
+                <ul>
+                    <li>صالة للحلاقة ومنتجع</li>
+                    <li>غرف مزودة بتدفئة تدفئة تبريد تحت الارضية وتلفزيون</li>
+                    <li>خدمة التوصيل من والى المكان</li>
+                    <li>مراعي خارجية امنة</li>
+                    <li>خدمات بيطرية متاحة على مدار 24 ساعة</li>
+                </ul>
+                <span class="sub-title">مرافق اخرى:</span>
+                <ul>
+                    <li>مراقبة الحيوانات الاليفة</li>
+                    <li>التمشية في الغابات</li>
+                    <li>مساحة عشب خاصة</li>
+                    <li>حظيرة لعب داخلية</li>
+                </ul>
+                <img src="https://cdn.salla.sa/Nrgav/zkgdbuj51MjenC2Hq2wFXzlIzN1VR8tgsdXRk5l6.jpg" class="page-image">
+            </div>
+            <button class="back-btn" onclick="goTo('home')">الرجوع</button>
+        </div>
+
+        <div id="packages" class="content-area sub-page">
+            <div class="corner-logo">Loving Homes</div>
+            <span class="section-title">الحزم المقدمة</span>
+            <div class="info-list">
+                <span class="sub-title">المميزة:</span>
+                <ul>
+                    <li>المشي اربعة مرات ممارسة اربعة انشطة يوميا</li>
+                    <li>مساحة عشب خاصة</li>
+                    <li>تحديثات صور اليومية</li>
+                    <li>مكافات على النحو المتفق عليه مع صاحب الحيوان الاليف</li>
+                </ul>
+                <span class="sub-title">الكلاسيكية:</span>
+                <ul>
+                    <li>المشي ثلاثة مرات ممارسة ثلاثة انشطة يوميا</li>
+                    <li>حظيرة لعب داخلية</li>
+                    <li>منطقة للاسترخاء</li>
+                    <li>جلسة حلاقة وتنظيف</li>
+                </ul>
+                <span class="sub-title">اليوم:</span>
+                <ul>
+                    <li>المشي مرتين يوميا</li>
+                    <li>منطقة لعب خارجية</li>
+                    <li>مسار الرشاقة</li>
+                    <li>حفر حفرة في الرمل</li>
+                </ul>
+                <div class="note-text">
+                    تتوفر حزم مخصصة للاقامات الطويلة او للكلاب ذات المتطلبات الاضافية يجب على العملاء الاتصال بالشركة لترتيب اي حزم مخصصة
+                </div>
+                <img src="https://www.infobae.com/resizer/v2/TOQ5AJBFOZGOJL7MDHEL6DHKKA.jpg?auth=3d1c09307071078a966d29d5fb361c410afd15cc8419a3f647dace09a4b152e3&smart=true&width=768&height=432&quality=85" class="page-image">
+            </div>
+            <button class="back-btn" onclick="goTo('home')">الرجوع</button>
+        </div>
+
+        <div id="contact" class="content-area sub-page">
+            <div class="corner-logo">Loving Homes</div>
+            <span class="section-title">اتصل للاستفسار</span>
+            <div class="info-list" style="text-align: center;">
+                <p style="font-size: 1.3rem;">اي شي بتحتاجوه او حابين تسألوا عنه بخصوص حيواناتكم الاليفة احنا جاهزين نساعدكم بأي وقت تواصلوا معنا</p>
+                <div style="font-size: 1.5rem; margin: 30px 0;">
+                    رقم الهاتف 0790000000<br><br>
+                    البريد الالكتروني Info@LovingHomes.com
+                </div>
+                <p style="font-weight: bold; font-size: 1.4rem;">نحن نخدمكم دائما</p>
+                <img src="https://i.insider.com/521cd26feab8ea5f1c3a6bab?width=1136" class="page-image">
+            </div>
+            <button class="back-btn" onclick="goTo('home')">الرجوع</button>
+        </div>
+
+        <div id="about" class="content-area sub-page">
+            <div class="corner-logo">Loving Homes</div>
+            <span class="section-title">من نحن</span>
+            <div class="info-list">
+                <p style="font-size: 1.3rem; line-height: 2;">انا قررت من زمان اني افتح شي للكلاب يهتم فيهم ويرعاهم زي كانهم بالبيت لانه في ناس كثير بتطلع على شغلها او بتلتهي باشياء ثانية وبنسوا يهتموا بكلابهم فبجيبوهم لعندي وانا بهتم فيهم وبدير بالي عليهم</p>
+                <img src="https://vid.alarabiya.net/images/2022/03/28/9125b2f2-11c1-49be-a9b4-c7e1347384b0/9125b2f2-11c1-49be-a9b4-c7e1347384b0_16x9_1200x676.jpg?width=1120" class="page-image">
+            </div>
+            <button class="back-btn" onclick="goTo('home')">الرجوع</button>
+        </div>
+
+    </div>
+
+    <script>
+        function goTo(pageId) {
+            document.querySelectorAll('.sub-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function toggleAccessMenu() {
+            const menu = document.getElementById('accessMenu');
+            menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function changeFontSize(amount) {
+            const elements = document.querySelectorAll('p, li, span, .brand-name, .page-title, .custom-btn');
+            elements.forEach(el => {
+                const currentSize = window.getComputedStyle(el).fontSize;
+                el.style.fontSize = (parseFloat(currentSize) + amount) + 'px';
+            });
+        }
+
+        function toggleInvert() {
+            const body = document.getElementById('mainBody');
+            body.style.filter = body.style.filter === 'invert(1)' ? 'none' : 'invert(1)';
+        }
+
+        function resetAccess() {
+            const elements = document.querySelectorAll('p, li, span, .brand-name, .page-title, .custom-btn');
+            elements.forEach(el => el.style.fontSize = '');
+            document.getElementById('mainBody').style.filter = 'none';
+            document.getElementById('accessMenu').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

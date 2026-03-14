@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="mainBody">
+
+    <div class="access-float" onclick="toggleAccessMenu()">♿</div>
+    <div id="accessMenu" class="access-menu">
+        <button onclick="changeFontSize(2)">تكبير الخط</button>
+        <button onclick="changeFontSize(-2)">تصغير الخط</button>
+        <button onclick="toggleInvert()">عكس الألوان</button>
+        <button onclick="resetAccess()">إعادة ضبط</button>
+    </div>
+
+    <div class="full-page-container">
+        
+        <div id="home" class="content-area sub-page active">
+            <div class="main-title-container">
+                <span class="brand-name">Loving Homes</span>
+                <span class="page-title">الصفحة الرئيسية</span>
+            </div>
+            <p style="font-size: 1.4rem;">اهلا بك في موقعنا، اختيارك لموقعنا هو الافضل لاننا الافضل بالمجال وعنا تنوع كبير بالخدمات</p>
+            <div class="button-grid">
+                <button class="custom-btn" onclick="goTo('facilities')">المرافق المقدمة</button>
+                <button class="custom-btn" onclick="goTo('packages')">الحزم المقدمة</button>
+                <button class="custom-btn" onclick="goTo('contact')">اتصل للاستفسار</button>
+                <button class="custom-btn" onclick="goTo('about')">من نحن</button>
+            </div>
+        </div>
+
+        <div id="facilities" class="content-area sub-page">
+            <div class="corner-logo">Loving Homes</div>
+            <span class="section-title">المرافق المقدمة</span>
+            <div class="info-list">
+                <ul>
+                    <li>صالة للحلاقة ومنتجع</li>
+                    <li>غرف مزودة بتدفئة وتبريد تحت الارضية وتلفزيون</li>
+                    <li>خدمة التوصيل من والى المكان</li>
+                    <li>مراعي خارجية امنة</li>
+                    <li>خدمات بيطرية متاحة على مدار 24 ساعة</li>
+                </ul>
+                <span class="sub-title">مرافق اخرى:</span>
+                <ul>
+                    <li>مراقبة الحيوانات الاليفة</li>
+                    <li>التمشية في الغابات</li>
+                    <li>مساحة عشب خاصة</li>
+                    <li>حظيرة لعب داخلية</li>
+                </ul>
+                <img src="https://cdn.salla.sa/Nrgav/zkgdbuj51MjenC2Hq2wFXzlIzN1VR8tgsdXRk5l6.jpg" class="page-image">
+            </div>
+            <button class="back-btn" onclick="goTo('home')">الرجوع</button>
+        </div>
+
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
